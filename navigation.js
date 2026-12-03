@@ -70,3 +70,26 @@ window.addEventListener("keydown", e => {
 });
 
 })();
+
+// Measure at a fixed size so resizing never compounds a previous fit.
+(() => {
+  const mark = document.querySelector('.footer-wordmark');
+  if (!mark) return;
+  const canvas = document.createElement('canvas').getContext('2d');
+  if (!canvas) return;
+  const fit = () => {
+    const style = getComputedStyle(mark);
+    canvas.font = style.fontWeight + ' 100px ' + style.fontFamily;
+    canvas.letterSpacing = '-2.5px';
+    const ink = canvas.measureText(mark.textContent.trim());
+    const width = ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight;
+    if (!width) return;
+    const ratio = document.documentElement.clientWidth / width;
+    mark.style.fontSize = (100 * ratio) + 'px';
+    mark.style.transform = 'translateX(' + (ink.actualBoundingBoxLeft * ratio) + 'px)';
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  document.fonts.addEventListener('loadingdone', fit);
+  window.addEventListener('resize', fit);
+})();

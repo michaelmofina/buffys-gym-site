@@ -841,39 +841,3 @@ function tennisThrowVelocity(samples, releasedAt) {
     update();
   });
 })();
-
-// Fit the visible glyph edges, including the font's side bearings.
-(() => {
-  const wordmark = document.querySelector('.footer-wordmark');
-  if (!wordmark) return;
-  const context = document.createElement('canvas').getContext('2d');
-  if (!context) return;
-  const font = style => `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  const fit = () => {
-    const style = getComputedStyle(wordmark);
-    context.font = font(style);
-    context.fontKerning = style.fontKerning;
-    context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
-    context.wordSpacing = style.wordSpacing === 'normal' ? '0px' : style.wordSpacing;
-    context.textAlign = 'left';
-    context.direction = style.direction;
-    const metrics = context.measureText(wordmark.textContent.trim());
-    const inkWidth = metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight;
-    if (!inkWidth) return;
-    const scale = document.documentElement.clientWidth / inkWidth;
-    wordmark.style.transform = 'none';
-    const origin = wordmark.getBoundingClientRect().left;
-    wordmark.style.transform = `translateX(${metrics.actualBoundingBoxLeft * scale - origin}px) scaleX(${scale})`;
-  };
-  const refresh = async () => {
-    const style=getComputedStyle(wordmark);
-    await document.fonts.load(font(style),wordmark.textContent.trim());
-    requestAnimationFrame(fit);
-  };
-  document.fonts.ready.then(refresh);
-  new ResizeObserver(refresh).observe(wordmark.parentElement);
-  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-type','data-reference-fonts','style']});
-  window.addEventListener('load',refresh);
-  document.fonts.addEventListener('loadingdone', fit);
-  window.addEventListener('resize', fit);
-})();
