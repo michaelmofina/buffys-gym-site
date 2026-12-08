@@ -841,3 +841,26 @@ function tennisThrowVelocity(samples, releasedAt) {
     update();
   });
 })();
+
+// Include after the homepage app script. The existing wall works while photos load.
+(async () => {
+  const base = 'https://buffys-photo-wall.9cynnfrz92.workers.dev/api/photos';
+  try {
+    const response = await fetch(base);
+    if (!response.ok) return;
+    const ids = await response.json();
+    const photos = ids.filter(id => /^\d{13}-[0-9a-f-]{36}$/.test(id))
+      .map(id => ({src:base+'/'+id, alt:'An Instax photo from Buffy’s Gym'}));
+    if (!photos.length || !heap) return;
+    for (const photo of photos) {
+      const position = Math.floor(Math.random() * (rotatingPhotos.length + 1));
+      rotatingPhotos.splice(position, 0, photo);
+    }
+    // Reserve a visible slot for the newest print.
+    const newest = rotatingPhotos.indexOf(photos[0]);
+    [rotatingPhotos[1], rotatingPhotos[newest]] = [rotatingPhotos[newest], rotatingPhotos[1]];
+    if (!heap.matches(':active')) layoutFan();
+  } catch {
+    // The bundled gallery remains available offline.
+  }
+})();
