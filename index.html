@@ -15,11 +15,12 @@
   <link rel="stylesheet" href="fonts.css?v=cf89dbdeb0" />
   <link rel="stylesheet" href="styles.css?v=1dc77bd177" />
   <link rel="stylesheet" href="room-media.css?v=f9a0f60b71" />
+  <link rel="stylesheet" href="goals.css?v=690c1d0215" />
   <script>document.documentElement.classList.add("js");</script>
 
 <link rel="stylesheet" href="privacy.css?v=bede6a8a8a" />
-<script src="privacy.js?v=72422aad32" defer></script>
-<link rel="stylesheet" href="launch.css?v=d0c59caf85"><link rel="stylesheet" href="reference-type.css?v=71f0f1f7ad"><meta name="description" content="Small group strength classes and personal training at 965 College Street, Toronto. Your first class is free.">
+<script src="privacy.js?v=42e0edb159" defer></script>
+<link rel="stylesheet" href="launch.css?v=d0c59caf85"><link rel="stylesheet" href="reference-type.css?v=bf73fbc292"><meta name="description" content="Small group strength classes and personal training at 965 College Street, Toronto. Your first class is free.">
 <link rel="canonical" href="https://www.buffysgym.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Buffy’s Gym">
@@ -102,7 +103,7 @@
     <header class="nav overlay-nav">
     <a class="nav-word" href="index.html" aria-label="Buffy’s Gym"><span data-copy="brand-name-01">Buffy’s</span><span class="nav-mascot" aria-hidden="true"><img src="brand/buffy-original.png" alt="" width="1500" height="1500" /></span><span data-copy="brand-name-02">Gym</span></a>
 
-    <nav class="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a><a href="blog.html">Blog</a></nav>
+    <nav class="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a><a href="goals.html">Goals</a><a href="blog.html">Blog</a></nav>
 
     <a class="btn btn-solid nav-book" href="https://momence.com/Buffy's-Gym/membership/Free-Class/404834" target="_blank" rel="noopener" data-copy="nav-07">Book a free class</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
@@ -112,7 +113,7 @@
   </header>
 
   <nav class="menu" id="site-menu" aria-label="Site menu" hidden>
-    <ul class="menu-list"><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li><li><a href="blog.html">Blog</a></li></ul>
+    <ul class="menu-list"><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li><li><a href="goals.html">Goals</a></li><li><a href="blog.html">Blog</a></li></ul>
     <div class="menu-footer menu-footer-links">
       <a href="https://www.instagram.com/buffysgym/" target="_blank" rel="noopener" data-copy="nav-instagram">Instagram</a>
       <a href="https://momence.com/u/buffy%27s-gym-cSF0dy" target="_blank" rel="noopener" data-copy="nav-class-schedule">Class schedule</a>
@@ -273,6 +274,47 @@
     </section>
 
 
+    <section class="home-goals" id="goals" aria-labelledby="goals-heading">
+      <div class="wrap section-heading">
+        <h2 id="goals-heading">2027 goals</h2>
+        <a class="text-link" href="goals.html"><span>See all goals</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="wrap">
+        <p class="goals-intro">Here’s what our members are working toward this year. Tap a note to read their story.</p>
+      </div>
+      <div id="goal-preview" class="team-grid goal-preview" data-scroll-rail role="region" aria-label="Member goals — scroll horizontally"></div>
+        <dialog id="sheet" aria-labelledby="sheet-title" class="goal-sheet">
+    <div class="sheet-inside">
+      <button id="close-sheet" type="button" aria-label="Close" autofocus>×</button>
+      <h2 id="sheet-title"></h2>
+      <div id="read" hidden>
+        <div id="full-note">
+          <p id="full-name"></p>
+          <p id="full-goal"></p>
+          <div id="prints"></div>
+          <p id="full-story"></p>
+          <div id="progress-note">
+            <div class="progress-heading">
+              <p id="full-status"></p>
+              <time id="full-date" hidden></time>
+            </div>
+            <p id="full-reflection"></p>
+          </div>
+          <button type="button" id="open-mine" class="wall-link" hidden>Update my goal</button>
+        </div>
+      </div>
+
+      <p role="status" id="sheet-message" hidden></p>
+    </div>
+  </dialog>
+  <dialog id="zoom-photo" aria-label="Goal photo">
+    <button type="button" aria-label="Close photo" autofocus>×</button>
+    <img alt="Photo from the goal story">
+  </dialog>
+
+      <script type="module" src="goal-preview.js?v=5dcb6cabc1"></script>
+    </section>
+
 
     <section class="journal" id="journal">
       <div class="wrap">
@@ -322,7 +364,7 @@
     </section>
   </main>
 
-  <nav class="site-map" aria-label="Sitemap"><div class="sitemap-links"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a><a href="blog.html">Blog</a><a href="https://www.instagram.com/buffysgym/">Instagram</a></div></nav><footer class="footer footer-masthead" id="footer">
+  <nav class="site-map" aria-label="Sitemap"><div class="sitemap-links"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a><a href="goals.html">Goals</a><a href="blog.html">Blog</a><a href="https://www.instagram.com/buffysgym/">Instagram</a></div></nav><footer class="footer footer-masthead" id="footer">
     <div class="footer-meta">
       <p><span class="footer-copy" data-copy="nav-17">© Buffy's Gym · 965 College St, Toronto · </span><a href="https://www.instagram.com/buffysgym/" target="_blank" rel="noopener" data-copy="nav-18">@buffysgym</a><span class="footer-copy" data-copy="nav-19"> · woof.</span></p>
     </div>

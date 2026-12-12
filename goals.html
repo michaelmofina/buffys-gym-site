@@ -1,1 +1,182 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url=index.html"><title>Buffy's Gym</title><link rel="canonical" href="index.html"><script>window.location.replace('index.html');</script><link rel="icon" type="image/svg+xml" href="brand/buffy-head.svg" /></head><body><p><a href="index.html">Return to Buffy's Gym</a></p></body></html>
+<!doctype html>
+<html data-type="mixed" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>2027 Goals · Buffy’s Gym</title>
+  <link rel="stylesheet" href="fonts.css?v=cf89dbdeb0">
+  <link rel="stylesheet" href="styles.css?v=1dc77bd177">
+  <link rel="stylesheet" href="goals.css?v=690c1d0215">
+  <script>
+    // Keep the invitation out of browser history, analytics and shared page URLs.
+    if (location.hash.startsWith('#join=')) {
+      const invitation = new URLSearchParams(location.hash.slice(1)).get('join');
+      history.replaceState(null, '', location.pathname + location.search);
+      window.gymInvitation = invitation;
+    }
+  </script>
+
+<link rel="stylesheet" href="privacy.css?v=bede6a8a8a" />
+<script src="privacy.js?v=42e0edb159" defer></script>
+<link rel="stylesheet" href="launch.css?v=d0c59caf85"><link rel="stylesheet" href="reference-type.css?v=bf73fbc292"><meta name="description" content="The Buffy’s Gym community’s 2027 goals and updates.">
+<link rel="canonical" href="https://www.buffysgym.com/goals.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Buffy’s Gym">
+<meta property="og:title" content="2027 Goals · Buffy’s Gym">
+<meta property="og:description" content="The Buffy’s Gym community’s 2027 goals and updates.">
+<meta property="og:url" content="https://www.buffysgym.com/goals.html">
+<meta property="og:image" content="https://www.buffysgym.com/brand/share-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Buffy’s Gym, small group strength training in Toronto, with photos from the gym.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow"><link rel="icon" type="image/svg+xml" href="brand/buffy-head.svg" /></head>
+<body id="top" class="wall-page">
+  <a href="#main" class="skip-link">Skip to content</a>
+    <header class="nav overlay-nav">
+    <a class="nav-word" href="index.html" aria-label="Buffy’s Gym"><span data-copy="brand-name-01">Buffy’s</span><span class="nav-mascot" aria-hidden="true"><img src="brand/buffy-original.png" alt="" width="1500" height="1500" /></span><span data-copy="brand-name-02">Gym</span></a>
+
+    <nav class="nav-links" aria-label="Main"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a><a href="goals.html">Goals</a><a href="blog.html">Blog</a></nav>
+
+    <a class="btn btn-solid nav-book" href="https://momence.com/Buffy's-Gym/membership/Free-Class/404834" target="_blank" rel="noopener" data-copy="nav-07">Book a free class</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-btn-label">Menu</span>
+      <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </header>
+
+  <nav class="menu" id="site-menu" aria-label="Site menu" hidden>
+    <ul class="menu-list"><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li><li><a href="goals.html">Goals</a></li><li><a href="blog.html">Blog</a></li></ul>
+    <div class="menu-footer menu-footer-links">
+      <a href="https://www.instagram.com/buffysgym/" target="_blank" rel="noopener" data-copy="nav-instagram">Instagram</a>
+      <a href="https://momence.com/u/buffy%27s-gym-cSF0dy" target="_blank" rel="noopener" data-copy="nav-class-schedule">Class schedule</a>
+      <a href="mailto:buffysgym@gmail.com" data-copy="nav-email">Email us</a>
+    </div>
+
+  </nav>
+
+<main id="main" class="wall-main">
+    <div class="wall-intro">
+      <h1>2027 Goals</h1>
+      <p class="tag-prompt">At Buffy's, our goal is to help you reach yours. Here are the goals our members have committed to for this year. To add your own, tap the NFC tag with your phone next time you're at Buffy's, and we'll help you get there.</p>
+      <p id="tag-message" role="status" hidden></p>
+      <p id="wall-message" role="status" hidden></p>
+      <button id="retry" class="wall-link" type="button" hidden>Try again</button>
+    </div>
+    <div id="stickies" role="group" aria-label="Member goals" aria-busy="true"></div>
+    <div class="wall-tools">
+      <a id="find" class="wall-link" href="#edit" aria-haspopup="dialog">Update your goal</a>
+    </div>
+    <p id="login-message" role="status" hidden></p>
+    <noscript>Turn on JavaScript to see the goals wall.</noscript>
+  </main>
+    <dialog id="sheet" aria-labelledby="sheet-title" class="goal-sheet">
+    <div class="sheet-inside">
+      <button id="close-sheet" type="button" aria-label="Close" autofocus>×</button>
+      <h2 id="sheet-title"></h2>
+      <div id="read" hidden>
+        <div id="full-note">
+          <p id="full-name"></p>
+          <p id="full-goal"></p>
+          <div id="prints"></div>
+          <p id="full-story"></p>
+          <div id="progress-note">
+            <div class="progress-heading">
+              <p id="full-status"></p>
+              <time id="full-date" hidden></time>
+            </div>
+            <p id="full-reflection"></p>
+          </div>
+          <button type="button" id="open-mine" class="wall-link" hidden>Update my goal</button>
+        </div>
+      </div>
+
+      <form id="compose" hidden>
+        <div class="new-sticky" data-colour="lemon">
+          <label for="goal">In 2027, I want to…</label>
+          <textarea id="goal" name="goal" rows="3" maxlength="100" placeholder="Do my first pull-up" required></textarea>
+          <label for="name">First name or nickname</label>
+          <input id="name" name="name" maxlength="24" placeholder="Your name" required autocomplete="off">
+        </div>
+        <fieldset class="swatches"><legend>Note colour</legend></fieldset>
+        <label class="goal-date">Target date <span>(optional)</span>
+          <input type="date" name="targetDate" aria-label="Target date">
+        </label>
+        <details id="extras">
+          <summary>Add a story or photos</summary>
+          <div id="compose-back"></div>
+        </details>
+        <p class="fine-print">Anyone can see both sides of your note. Only share photos you have permission to post. Save a passkey to update your goal later.</p>
+        <button type="submit" class="btn btn-solid">Post my goal</button>
+      </form>
+      <form id="edit" hidden>
+        <p id="my-goal"></p>
+        <fieldset class="outcomes"><legend>How’s it going?</legend>
+          <label><input type="radio" name="status" value="open" required> Still working on it</label>
+          <label><input type="radio" name="status" value="achieved"> I did it!</label>
+          <label><input type="radio" name="status" value="unfinished"> Didn’t quite get there</label>
+        </fieldset>
+        <label class="goal-date" id="target-field">Target date <span>(optional)</span>
+          <input type="date" name="targetDate" aria-label="Target date">
+        </label>
+        <label class="goal-date" id="completed-field" hidden>Date completed <span>(optional)</span>
+          <input type="date" name="completedDate" aria-label="Date completed">
+        </label>
+        <label for="reflection">Progress update <span>(optional)</span></label>
+        <textarea id="reflection" rows="3" maxlength="800" placeholder="What’s changed since you started?"></textarea>
+        <div id="edit-back"></div>
+        <p class="fine-print">Your dates, story, photos and update will be public. Only share photos you have permission to post.</p>
+        <div class="wall-actions">
+          <button type="submit" class="btn btn-solid">Save update</button>
+          <button type="button" id="remove" class="wall-link">Remove goal</button>
+        </div>
+      </form>
+      <div id="confirm-delete" hidden>
+        <p>This permanently removes your goal, story, photos and update from the wall.</p>
+        <div class="wall-actions"><button type="button" class="btn btn-solid" id="delete-yes">Remove goal</button>
+        <button type="button" class="wall-link" id="delete-no">Keep it</button></div>
+      </div>
+
+      <p role="status" id="sheet-message" hidden></p>
+    </div>
+  </dialog>
+  <dialog id="zoom-photo" aria-label="Goal photo">
+    <button type="button" aria-label="Close photo" autofocus>×</button>
+    <img alt="Photo from the goal story">
+  </dialog>
+
+  <template id="story-fields">
+    <div class="story-fields">
+      <label class="story-label">Your story <span>(optional)</span>
+        <textarea name="story" rows="4" maxlength="1500" placeholder="What made you choose this goal?"></textarea>
+      </label>
+      <div class="upload-row">
+        <label class="pick-photo">
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" multiple>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4v13H3z" stroke-linejoin="round"/><circle cx="12" cy="13" r="4"/></svg>
+          Add photos
+        </label>
+        <small>Up to 3 photos</small>
+      </div>
+      <div class="selected-photos"></div>
+      <p role="status" class="photo-status" hidden></p>
+    </div>
+  </template>
+  <nav class="site-map" aria-label="Sitemap"><div class="sitemap-links"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a><a href="goals.html">Goals</a><a href="blog.html">Blog</a><a href="https://www.instagram.com/buffysgym/">Instagram</a></div></nav><footer class="footer footer-masthead" id="footer">
+    <div class="footer-meta">
+      <p><span class="footer-copy" data-copy="nav-17">© Buffy's Gym · 965 College St, Toronto · </span><a href="https://www.instagram.com/buffysgym/" target="_blank" rel="noopener" data-copy="nav-18">@buffysgym</a><span class="footer-copy" data-copy="nav-19"> · woof.</span></p>
+    </div>
+    <div class="footer-playground">
+    <p class="footer-wordmark" data-copy="footer-brand">BUFFY’S GYM</p>
+
+  <div class="ball-layer">
+    <img class="fetcher" src="assets/stickers/buffy-ball.webp" width="1254" height="1254" loading="lazy" alt="" aria-hidden="true" />
+    <button class="ball" type="button" aria-label="Tennis ball. Drag and release to throw, or press an arrow key to roll." title="Drag and throw Buffy's ball"><canvas width="256" height="256" aria-hidden="true"></canvas></button>
+    <span class="ball-status sr-only" role="status"></span>
+  </div>
+    </div>
+  <div class="footer-policy"><a href="privacy.html">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button></div></footer>
+  <script type="module" src="goals.js?v=8d9b891c5c"></script>
+<script src="footer.js?v=afdd222e36"></script><script src="navigation.js"></script></body>
+</html>

@@ -28,6 +28,7 @@ html[data-type='mixed'] #room h2,
 html[data-type='mixed'] #classes > .wrap > h2,
 html[data-type='mixed'] #team > .wrap > h2,
 html[data-type='mixed'] #buffy h2,
+html[data-type='mixed'] #goals .section-heading h2,
 html[data-type='mixed'] #journal .section-heading h2 {
  font-family:'Buffy Sans',Arial,sans-serif; font-size:clamp(2.5rem,3.8vw,3.4rem); font-weight:500; text-transform:none; letter-spacing:-.035em; line-height:1.08;
 }

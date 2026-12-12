@@ -65,7 +65,8 @@
       if (!pageViewed) { fbq('track','PageView'); pageViewed = true; }
     };
     const requestMeta = () => {
-      if (choice !== 'allow') return;
+      // Keep third-party scripts away from invitation and passkey flows.
+      if (choice !== 'allow' || document.getElementById('stickies')) return;
       if (pixelState === 'ready') { enableMeta(); return; }
       if (pixelState === 'loading') return;
       if (!window.fbq) {
